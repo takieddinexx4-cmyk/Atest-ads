@@ -1,12 +1,10 @@
 # APK ZERO Version Catalog
 # Verified against official Google Maven, Android Developers, Kotlin, and GitHub Releases (November 2026).
-# NOTE: Verify KSP exact build suffix matching Kotlin 2.4.21 and kotlinx-coroutines/junit versions on first Gradle sync.
 
 [versions]
 agp = "9.5.1"
 kotlin = "2.4.21"
-ksp = ksp = "2.3.12"
- # Verify exact KSP release for Kotlin 2.4.21 on sync
+ksp = "2.3.12"
 composeBom = "2026.11.01"
 dexlib2 = "3.0.10"
 apksig = "9.5.1"
@@ -16,7 +14,7 @@ work = "2.12.0"
 hilt = "2.60.1"
 androidxHilt = "1.4.0"
 kotlinxSerialization = "1.12.0"
-kotlinxCoroutines = "1.10.2" # Verify latest stable on Maven Central
+kotlinxCoroutines = "1.10.2"
 coreKtx = "1.15.0"
 lifecycle = "2.9.0"
 activityCompose = "1.10.1"
