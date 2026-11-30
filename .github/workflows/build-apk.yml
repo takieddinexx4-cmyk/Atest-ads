@@ -1,74 +1,37 @@
-name: Build APK
+name: Auto Unpack ZIP
 
-on:
-  push:
-    branches: [ main, master ]
-  workflow_dispatch:
+on: [push, workflow_dispatch]
+
+permissions:
+  contents: write
 
 jobs:
-  build:
+  unpack:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
-      - name: Unzip project
+      - name: Unpack ZIP
         run: |
-          ZIP=$(find . -maxdepth 1 -name "*.zip" | head -n 1)
-          if [ -z "$ZIP" ]; then echo "No zip file found in repo root"; exit 1; fi
-          mkdir -p project
-          unzip -q "$ZIP" -d project
-          SETTINGS=$(find project -name settings.gradle.kts | head -n 1)
-          if [ -z "$SETTINGS" ]; then echo "settings.gradle.kts not found"; exit 1; fi
-          echo "PROJECT_DIR=$(dirname "$SETTINGS")" >> "$GITHUB_ENV"
+          ZIP_FILE=$(find . -maxdepth 2 -type f -name "*.zip" ! -path "./.git/*" | head -n 1)
+          if [ -z "$ZIP_FILE" ]; then
+            echo "No ZIP file found."
+            exit 0
+          fi
+          unzip -o "$ZIP_FILE" -x ".github/workflows/*" -d .
+          rm -f "$ZIP_FILE"
 
-      - name: Patch project (KSP, Compose BOM, AGP 9, icon)
+      - name: Commit and Push
         run: |
-          TOML="$PROJECT_DIR/gradle/libs.versions.toml"
-          sed -i 's/^ksp = "[^"]*"/ksp = "2.3.14"/' "$TOML"
-          sed -i 's/^composeBom = "[^"]*"/composeBom = "2026.09.00"/' "$TOML"
-          find "$PROJECT_DIR" -mindepth 2 -name build.gradle.kts \
-            -exec sed -i '/alias(libs.plugins.kotlin.android)/d' {} +
-          sed -i '/android:icon="@mipmap\/ic_launcher"/d' \
-            "$PROJECT_DIR/app/src/main/AndroidManifest.xml"
-          grep -E '^(ksp|composeBom) =' "$TOML"
-
-      - name: Set up JDK 17
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '17'
-
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-        with:
-          packages: 'platform-tools'
-
-      - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '9.6.0'
-
-      - name: Build Debug APK
-        working-directory: ${{ env.PROJECT_DIR }}
-        run: |
-          set +e
-          gradle :app:assembleDebug --console=plain > build.log 2>&1
-          STATUS=$?
-          echo "=========== ERROR SUMMARY ==========="
-          grep -n "^e: " build.log | head -30
-          grep -n -A8 "What went wrong" build.log | head -60
-          exit $STATUS
-
-      - name: Upload build log
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: build-log
-          path: ${{ env.PROJECT_DIR }}/build.log
-
-      - name: Upload APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: apk-zero-debug
-          path: ${{ env.PROJECT_DIR }}/app/build/outputs/apk/debug/*.apk
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nothing to commit."
+            exit 0
+          fi
+          git commit -m "Unpack APK ZERO project [skip ci]"
+          git push
