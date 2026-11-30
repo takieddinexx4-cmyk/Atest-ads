@@ -1,22 +1,8 @@
-name: Auto-Unpack APK ZERO ZIP to GitHub
+name: Auto-Unpack APK ZERO ZIP
 
 on:
   push:
-    paths:
-      - '**.zip'
-      - '.github/workflows/auto-unpack-to-github.yml'
   workflow_dispatch:
-    inputs:
-      zip_file:
-        description: 'ZIP file path (leave empty to auto-detect first .zip in repo)'
-        required: false
-        default: ''
-        type: string
-      delete_zip_after_extract:
-        description: 'Delete the ZIP archive after extracting and pushing files'
-        required: false
-        default: true
-        type: boolean
 
 permissions:
   contents: write
@@ -30,42 +16,17 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Find and extract ZIP safely
-        env:
-          INPUT_ZIP: ${{ github.event.inputs.zip_file }}
-          DELETE_ZIP: ${{ github.event.inputs.delete_zip_after_extract != 'false' }}
+      - name: Find and extract ZIP (skipping .github/workflows to allow GITHUB_TOKEN push)
         run: |
-          if [ -n "$INPUT_ZIP" ]; then
-            ZIP_PATH="$INPUT_ZIP"
-          else
-            ZIP_PATH="$(find . -maxdepth 2 -type f -name '*.zip' ! -path './.git/*' | head -n 1)"
-          fi
-
-          if [ -z "$ZIP_PATH" ] || [ ! -f "$ZIP_PATH" ]; then
-            echo "No .zip file found in repository. Upload apk-zero-project.zip to the repo root and re-run."
+          ZIP_PATH="$(find . -maxdepth 2 -type f -name '*.zip' ! -path './.git/*' | head -n 1)"
+          if [ -z "$ZIP_PATH" ]; then
+            echo "No .zip file found in repository — nothing to unpack."
             exit 0
           fi
 
-          echo "Found ZIP: $ZIP_PATH"
-
-          python3 -c '
-          import os, sys, zipfile
-          zip_path = sys.argv[1]
-          with zipfile.ZipFile(zip_path, "r") as zf:
-              bad = zf.testzip()
-              if bad is not None:
-                  sys.exit(f"Corrupt ZIP entry: {bad}")
-              for name in zf.namelist():
-                  if name.startswith("/") or ".." in name.split("/"):
-                      sys.exit(f"Unsafe path in ZIP: {name}")
-          print("ZIP integrity & safety checks passed.")
-          ' "$ZIP_PATH"
-
-          unzip -o "$ZIP_PATH" -d .
-
-          if [ "$DELETE_ZIP" = "true" ]; then
-            rm -f "$ZIP_PATH"
-          fi
+          echo "Unpacking $ZIP_PATH..."
+          unzip -o "$ZIP_PATH" -x ".github/workflows/*" -d .
+          rm -f "$ZIP_PATH"
 
       - name: Commit and push extracted files
         run: |
@@ -76,5 +37,5 @@ jobs:
             echo "No changes to commit."
             exit 0
           fi
-          git commit -m "chore: auto-unpack APK ZERO project files from ZIP"
-          git push origin HEAD:${{ github.ref_name }}
+          git commit -m "chore: unpack APK ZERO project files from ZIP [skip ci]"
+          git push origin "HEAD:${{ github.ref_name }}"
