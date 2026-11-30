@@ -22,6 +22,11 @@ jobs:
           if [ -z "$SETTINGS" ]; then echo "settings.gradle.kts not found"; exit 1; fi
           echo "PROJECT_DIR=$(dirname "$SETTINGS")" >> "$GITHUB_ENV"
 
+      - name: Fix KSP version
+        run: |
+          sed -i 's/^ksp = "[^"]*"/ksp = "2.3.14"/' "$PROJECT_DIR/gradle/libs.versions.toml"
+          grep '^ksp' "$PROJECT_DIR/gradle/libs.versions.toml"
+
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
