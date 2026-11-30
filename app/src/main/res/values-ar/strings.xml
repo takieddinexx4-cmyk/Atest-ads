@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">APK ZERO</string>
+    <string name="app_tagline">ملف APK نقي. تجربة صافية.</string>
+    <string name="nav_home">الرئيسية</string>
+    <string name="nav_analyzer">المحلل</string>
+    <string name="nav_history">السجل</string>
+    <string name="nav_settings">الإعدادات</string>
+    <string name="select_apk">اختر ملف APK أو حزمة Splits</string>
+    <string name="mode_safe">الوضع الآمن (موصى به)</string>
+    <string name="mode_advanced">الوضع المتقدم</string>
+    <string name="dry_run">تشغيل تجريبي (معاينة الخطة فقط)</string>
+    <string name="engine_direct">محرك الترقيع المباشر</string>
+    <string name="engine_full_unavailable">محرك إعادة البناء الكامل (غير متاح على هذا الجهاز)</string>
+    <string name="signing_notice_title">هوية توقيع مختلفة</string>
+    <string name="signing_notice_body">يتم توقيع الملف النقي بمفتاحك المحلي الفريد ولا يمكنه تحديث التطبيق الأصلي مباشرة. احفظ نسخة احتياطية من بياناتك وأزل التطبيق الأصلي قبل التثبيت.</string>
+    <string name="dev_verification_title">التحقق من المطورين و Play Protect</string>
+    <string name="dev_verification_body">قد تحذر أجهزة أندرويد المعتمدة أو تمنع تثبيت ملفات APK المعاد توقيعها وغير الموثّقة (بما في ذلك قواعد التحقق من المطورين منذ سبتمبر 2026). لا يتجاوز APK ZERO حماية النظام؛ اتبع مسار التثبيت المتقدم الرسمي في أندرويد عند الحاجة.</string>
+    <string name="action_cancel">إلغاء</string>
+    <string name="action_install">تثبيت APK النقي</string>
+    <string name="action_export">تصدير عبر SAF</string>
+</resources>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" width="108" height="108">
+  <defs>
+    <linearGradient id="apkZeroGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7DD3FC"/>
+      <stop offset="50%" stop-color="#22D3EE"/>
+      <stop offset="100%" stop-color="#8B5CF6"/>
+    </linearGradient>
+  </defs>
+  <rect width="108" height="108" rx="24" fill="#070B14"/>
+  <path d="M 73.4 27.3 A 33 33 0 1 1 54 21" fill="none" stroke="url(#apkZeroGrad)" stroke-width="11" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">APK ZERO</string>
+    <string name="app_tagline">CLEAN APK. PURE EXPERIENCE.</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_analyzer">Analyzer</string>
+    <string name="nav_history">History</string>
+    <string name="nav_settings">Settings</string>
+    <string name="select_apk">Select APK or Split Bundle</string>
+    <string name="mode_safe">Safe Mode (Recommended)</string>
+    <string name="mode_advanced">Advanced Mode</string>
+    <string name="dry_run">Dry Run (Preview Plan Only)</string>
+    <string name="engine_direct">Direct Patch Engine</string>
+    <string name="engine_full_unavailable">Full Rebuild Backend (Unavailable on this device)</string>
+    <string name="signing_notice_title">Different Signing Identity</string>
+    <string name="signing_notice_body">The purified APK is signed with your unique local key and cannot update the original app. Back up your app data and uninstall the original before installing.</string>
+    <string name="dev_verification_title">Android Developer Verification &amp; Play Protect</string>
+    <string name="dev_verification_body">Certified Android devices may warn or block unverified re-signed APKs (including developer verification checks rolled out from September 2026). APK ZERO never bypasses system security; use Android's official advanced install flow if prompted.</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_install">Install Purified APK</string>
+    <string name="action_export">Export via SAF</string>
+</resources>

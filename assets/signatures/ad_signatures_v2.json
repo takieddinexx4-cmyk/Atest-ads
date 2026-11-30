@@ -1,0 +1,262 @@
+{
+  "schemaVersion": 2,
+  "dbVersion": 1,
+  "sdks": [
+    {
+      "id": "admob",
+      "name": "Google AdMob / Mobile Ads",
+      "tier": "AD_NETWORK",
+      "classPrefixes": [
+        "Lcom/google/android/gms/ads/"
+      ],
+      "manifestComponents": [
+        "com.google.android.gms.ads.AdActivity",
+        "com.google.android.gms.ads.AdService",
+        "com.google.android.gms.ads.MobileAdsInitProvider"
+      ],
+      "permissions": [],
+      "nativeLibs": [],
+      "assets": [],
+      "resourcePrefixes": [
+        "admob_"
+      ],
+      "domains": [
+        "googleads.g.doubleclick.net",
+        "pagead2.googlesyndication.com"
+      ],
+      "initHints": [
+        "Lcom/google/android/gms/ads/MobileAds;->initialize"
+      ],
+      "dependsOn": [],
+      "notes": "Keep Play Services base intact; target only gms.ads namespace."
+    },
+    {
+      "id": "applovin",
+      "name": "AppLovin MAX",
+      "tier": "MEDIATION",
+      "classPrefixes": [
+        "Lcom/applovin/"
+      ],
+      "manifestComponents": [
+        "com.applovin.adview.AppLovinFullscreenActivity",
+        "com.applovin.adview.AppLovinInterstitialActivity",
+        "com.applovin.sdk.AppLovinInitProvider"
+      ],
+      "permissions": [],
+      "nativeLibs": [],
+      "assets": [],
+      "resourcePrefixes": [
+        "applovin_"
+      ],
+      "domains": [
+        "applovin.com",
+        "applvn.com"
+      ],
+      "initHints": [
+        "Lcom/applovin/sdk/AppLovinSdk;->initializeSdk"
+      ],
+      "dependsOn": [
+        "mintegral",
+        "unity_ads"
+      ],
+      "notes": "Mediation SDK — neutralize alongside child networks."
+    },
+    {
+      "id": "mintegral",
+      "name": "Mintegral",
+      "tier": "AD_NETWORK",
+      "classPrefixes": [
+        "Lcom/mbridge/msdk/"
+      ],
+      "manifestComponents": [
+        "com.mbridge.msdk.activity.MBCommonActivity",
+        "com.mbridge.msdk.reward.player.MBRewardVideoActivity"
+      ],
+      "permissions": [],
+      "nativeLibs": [],
+      "assets": [],
+      "resourcePrefixes": [
+        "mbridge_"
+      ],
+      "domains": [
+        "mbridge.com",
+        "rayjump.com"
+      ],
+      "initHints": [
+        "Lcom/mbridge/msdk/out/MBridgeSDKFactory;->getMBridgeSDK"
+      ],
+      "dependsOn": [],
+      "notes": "Reviewed seed entry."
+    },
+    {
+      "id": "unity_ads",
+      "name": "Unity Ads",
+      "tier": "AD_NETWORK",
+      "classPrefixes": [
+        "Lcom/unity3d/ads/",
+        "Lcom/unity3d/services/ads/"
+      ],
+      "manifestComponents": [
+        "com.unity3d.services.ads.adunit.AdUnitActivity",
+        "com.unity3d.services.ads.adunit.AdUnitTransparentActivity"
+      ],
+      "permissions": [],
+      "nativeLibs": [],
+      "assets": [],
+      "resourcePrefixes": [],
+      "domains": [
+        "unityads.unity3d.com"
+      ],
+      "initHints": [
+        "Lcom/unity3d/ads/UnityAds;->initialize"
+      ],
+      "dependsOn": [],
+      "notes": "Strictly scoped to unity3d/ads — never matches Unity game engine (com.unity3d.player)."
+    },
+    {
+      "id": "pangle",
+      "name": "Pangle (ByteDance Ads)",
+      "tier": "AD_NETWORK",
+      "classPrefixes": [
+        "Lcom/bytedance/sdk/openadsdk/"
+      ],
+      "manifestComponents": [
+        "com.bytedance.sdk.openadsdk.activity.TTLandingPageActivity",
+        "com.bytedance.sdk.openadsdk.activity.TTRewardVideoActivity"
+      ],
+      "permissions": [],
+      "nativeLibs": [],
+      "assets": [],
+      "resourcePrefixes": [
+        "tt_ad_"
+      ],
+      "domains": [
+        "pangolin-sdk-toutiao.com",
+        "pangle.io"
+      ],
+      "initHints": [
+        "Lcom/bytedance/sdk/openadsdk/api/init/PAGSdk;->init"
+      ],
+      "dependsOn": [],
+      "notes": "Excluded overly broad com.ss.android prefix."
+    },
+    {
+      "id": "windmill",
+      "name": "WindMill Mediation",
+      "tier": "MEDIATION",
+      "classPrefixes": [
+        "Lcom/windmill/sdk/"
+      ],
+      "manifestComponents": [],
+      "permissions": [],
+      "nativeLibs": [],
+      "assets": [],
+      "resourcePrefixes": [],
+      "domains": [
+        "sigmob.cn"
+      ],
+      "initHints": [
+        "Lcom/windmill/sdk/WindMillAds;->startWithAppId"
+      ],
+      "dependsOn": [
+        "pangle"
+      ],
+      "notes": "Mediation dependency preserved from reference review."
+    },
+    {
+      "id": "shared_tbs_webview",
+      "name": "Tencent TBS / X5 WebView (Shared)",
+      "tier": "AD_SHARED_LIB",
+      "classPrefixes": [
+        "Lcom/tencent/smtt/"
+      ],
+      "manifestComponents": [],
+      "permissions": [],
+      "nativeLibs": [
+        "libtbs.so"
+      ],
+      "assets": [],
+      "resourcePrefixes": [],
+      "domains": [],
+      "initHints": [],
+      "dependsOn": [],
+      "notes": "Shared WebView component — never auto-removed."
+    },
+    {
+      "id": "firebase_analytics",
+      "name": "Firebase Analytics",
+      "tier": "NOT_ADS",
+      "classPrefixes": [
+        "Lcom/google/firebase/analytics/"
+      ],
+      "manifestComponents": [],
+      "permissions": [],
+      "nativeLibs": [],
+      "assets": [],
+      "resourcePrefixes": [],
+      "domains": [],
+      "initHints": [],
+      "dependsOn": [],
+      "notes": "Analytics — explicitly excluded from ad flagging."
+    },
+    {
+      "id": "firebase_crashlytics",
+      "name": "Firebase Crashlytics",
+      "tier": "NOT_ADS",
+      "classPrefixes": [
+        "Lcom/google/firebase/crashlytics/"
+      ],
+      "manifestComponents": [],
+      "permissions": [],
+      "nativeLibs": [],
+      "assets": [],
+      "resourcePrefixes": [],
+      "domains": [],
+      "initHints": [],
+      "dependsOn": [],
+      "notes": "Crash reporting — explicitly excluded."
+    },
+    {
+      "id": "facebook_login",
+      "name": "Facebook Login / Graph",
+      "tier": "NOT_ADS",
+      "classPrefixes": [
+        "Lcom/facebook/login/"
+      ],
+      "manifestComponents": [
+        "com.facebook.FacebookActivity"
+      ],
+      "permissions": [],
+      "nativeLibs": [],
+      "assets": [],
+      "resourcePrefixes": [],
+      "domains": [
+        "graph.facebook.com"
+      ],
+      "initHints": [],
+      "dependsOn": [],
+      "notes": "Authentication — explicitly excluded."
+    }
+  ],
+  "allowlist": {
+    "classes": [
+      "Lcom/google/android/gms/ads/identifier/AdvertisingIdClient;",
+      "Lcom/google/android/gms/auth/",
+      "Lcom/android/billingclient/",
+      "Lokhttp3/",
+      "Lretrofit2/",
+      "Lcom/unity3d/player/"
+    ],
+    "permissions": [
+      "com.google.android.gms.permission.AD_ID"
+    ],
+    "domains": [
+      "graph.facebook.com",
+      "unity3d.com"
+    ],
+    "packages": [
+      "com.google.firebase.analytics",
+      "com.google.firebase.crashlytics"
+    ]
+  }
+}
